@@ -73,3 +73,28 @@ jobs:
         with:
           name: trivy-soft-gate-report
           path: trivy-soft-report.txt
+
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    needs: [gitleaks, semgrep, checkov, trivy-hard-gate]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: node --check app.js
+
+  dast-scan:
+    name: DAST - OWASP ZAP baseline
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: 'https://example.com'
+          fail_action: false
+          allow_issue_writing: false
+          artifact_name: zap-baseline-report
