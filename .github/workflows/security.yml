@@ -25,11 +25,11 @@ jobs:
   semgrep:
     name: SAST - Semgrep
     runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
     steps:
       - uses: actions/checkout@v6
-      - uses: returntocorp/semgrep-action@v1
-        with:
-          config: p/security-audit
+      - run: semgrep scan --config p/security-audit --error
 
   trivy:
     name: SCA - Trivy
