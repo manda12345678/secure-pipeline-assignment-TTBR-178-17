@@ -1,0 +1,24 @@
+version: 1
+policy_name: Secure CI/CD security gates
+
+hard_gate:
+  description: Blocks the pull request. The merge is not allowed.
+  fail_on:
+    - CRITICAL
+    - HIGH
+  exit_code: 1
+
+soft_gate:
+  description: Warns only. The pipeline stays green and a report is saved.
+  warn_on:
+    - MEDIUM
+    - LOW
+  exit_code: 0
+
+exceptions:
+  - id: CVE-2021-23337
+    package: lodash
+    reason: Affects the _.template function, which this application never calls.
+    approved_by: manda12345678
+    created: 2026-12-18
+    expires: 2027-01-17

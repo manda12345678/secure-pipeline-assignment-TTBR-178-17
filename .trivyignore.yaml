@@ -1,0 +1,4 @@
+vulnerabilities:
+  - id: CVE-2021-23337
+    statement: Affects _.template, which this application never calls.
+    expired_at: 2027-01-17
